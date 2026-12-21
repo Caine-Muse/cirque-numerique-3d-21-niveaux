@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #141b3d;
+  --surface: #1e2757;
+  --text: #f7f3e8;
+  --dim: #b9c2e8;
+  --border: #3b478a;
+  --accent: #d7263d;
+  --on-accent: #ffffff;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html, body { overscroll-behavior: none; }
+body { font-family: "Baloo 2", system-ui, sans-serif; background: var(--bg); }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+.font-display { font-family: "Baloo 2", system-ui, sans-serif; }
+.tent-stripes {
+  background: repeating-linear-gradient(90deg, #d7263d 0 56px, #f7f3e8 56px 112px);
+}
+.checker {
+  background-image:
+    linear-gradient(45deg, #1b1e2e 25%, transparent 25%, transparent 75%, #1b1e2e 75%),
+    linear-gradient(45deg, #1b1e2e 25%, #f7f3e8 25%, #f7f3e8 75%, #1b1e2e 75%);
+  background-color: #f7f3e8;
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg);} 50% { transform: translateY(-10px) rotate(2deg);} }
+.animate-floaty { animation: floaty 3.2s ease-in-out infinite; }
+@keyframes pop-in { from { transform: scale(.92); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+.animate-pop { animation: pop-in .25s ease-out; }
+@keyframes blink-dot { 0%,80%,100% { opacity:.25 } 40% { opacity:1 } }
+.typing-dot { animation: blink-dot 1.2s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty, .animate-pop { animation: none; }
+}

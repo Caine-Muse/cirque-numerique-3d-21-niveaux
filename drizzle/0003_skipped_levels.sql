@@ -1,0 +1,1 @@
+ALTER TABLE progress ADD COLUMN skipped_json TEXT NOT NULL DEFAULT '{}';

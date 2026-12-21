@@ -1,0 +1,8 @@
+{
+  "description": "Un jeu 3D du cirque numérique avec 20 niveaux d'aventure et un niveau 21 en jeu de rôle libre où l'on discute avec Caine, une vraie IA, en se baladant dans tout le cirque.",
+  "entry": "client/dist/index.html",
+  "name": "Cirque Numérique 3D : 21 niveaux",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "cirque-numerique-3d-21-niveaux"
+}
